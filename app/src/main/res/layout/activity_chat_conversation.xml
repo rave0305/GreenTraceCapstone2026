@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical" android:background="@color/green_surface">
+    <LinearLayout android:id="@+id/conversationHeader" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/white" android:gravity="center_vertical" android:orientation="horizontal"
+        android:minHeight="76dp" android:paddingStart="6dp" android:paddingTop="10dp"
+        android:paddingEnd="20dp" android:paddingBottom="10dp">
+        <ImageButton android:id="@+id/btnConversationBack" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/back"
+            android:padding="12dp" android:src="@drawable/ic_arrow_back_chat" />
+        <FrameLayout android:layout_width="48dp" android:layout_height="48dp">
+            <ImageView android:id="@+id/ivConversationAvatar" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_chat_avatar" android:clipToOutline="true" android:contentDescription="@string/profile_picture"
+                android:scaleType="centerCrop" android:visibility="gone" />
+            <TextView android:id="@+id/tvConversationInitials" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_chat_avatar" android:gravity="center" android:textColor="@color/white"
+                android:textSize="17sp" android:textStyle="bold" />
+        </FrameLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvConversationName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/green_ink" android:textSize="17sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvConversationDetails" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:textColor="#68776F" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMessages"
+            android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false"
+            android:paddingStart="12dp" android:paddingTop="14dp" android:paddingEnd="12dp" android:paddingBottom="14dp" />
+        <TextView android:id="@+id/tvEmptyMessages" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:text="@string/start_conversation"
+            android:textColor="#68776F" android:visibility="gone" />
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/messageProgress"
+            android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center"
+            app:indicatorColor="@color/green_primary" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/white" android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="12dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="12dp">
+
+        <EditText
+            android:id="@+id/etMessage"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_message_input"
+            android:hint="@string/type_message"
+            android:imeOptions="actionSend"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLines="4"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/green_ink"
+            android:textColorHint="#86938C" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSendMessage"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/send"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="➤"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/green_primary"
+            app:cornerRadius="30dp" />
+    </LinearLayout>
+</LinearLayout>

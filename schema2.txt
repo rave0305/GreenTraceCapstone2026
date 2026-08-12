@@ -1,0 +1,153 @@
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.barangays (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  name text NOT NULL UNIQUE,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT barangays_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.profiles (
+  id uuid NOT NULL,
+  legacy_id bigint UNIQUE,
+  first_name text NOT NULL DEFAULT ''::text,
+  last_name text NOT NULL DEFAULT ''::text,
+  phone_number text,
+  role USER-DEFINED NOT NULL DEFAULT 'user'::user_role,
+  barangay_id bigint,
+  archived boolean NOT NULL DEFAULT false,
+  archived_at timestamp with time zone,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT profiles_pkey PRIMARY KEY (id),
+  CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id),
+  CONSTRAINT profiles_barangay_id_fkey FOREIGN KEY (barangay_id) REFERENCES public.barangays(id)
+);
+CREATE TABLE public.tree_species (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  name text NOT NULL,
+  scientific_name text,
+  description text,
+  mature_height text,
+  trunk_diameter text,
+  canopy_diameter text,
+  leaf_color text,
+  trunk_color text,
+  planting_spacing text,
+  image_url text,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT tree_species_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.forest_areas (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  name text NOT NULL,
+  location_name text NOT NULL,
+  latitude double precision NOT NULL CHECK (latitude >= '-90'::integer::double precision AND latitude <= 90::double precision),
+  longitude double precision NOT NULL CHECK (longitude >= '-180'::integer::double precision AND longitude <= 180::double precision),
+  date_started date,
+  status text NOT NULL DEFAULT 'active'::text,
+  original_status text,
+  description text,
+  archived boolean NOT NULL DEFAULT false,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT forest_areas_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.activities (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  title text NOT NULL,
+  description text NOT NULL,
+  activity_date date NOT NULL,
+  time_start time without time zone,
+  time_end time without time zone,
+  location text NOT NULL,
+  meetup_point text,
+  capacity integer NOT NULL DEFAULT 0 CHECK (capacity >= 0),
+  participants_count integer NOT NULL DEFAULT 0 CHECK (participants_count >= 0),
+  badge_primary text,
+  badge_secondary text,
+  image_url text,
+  archived boolean NOT NULL DEFAULT false,
+  archived_at timestamp with time zone,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT activities_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.reports (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  user_id uuid,
+  issue_type text NOT NULL,
+  description text NOT NULL,
+  location text NOT NULL,
+  latitude double precision CHECK (latitude >= '-90'::integer::double precision AND latitude <= 90::double precision),
+  longitude double precision CHECK (longitude >= '-180'::integer::double precision AND longitude <= 180::double precision),
+  contact_email text,
+  anonymous boolean NOT NULL DEFAULT false,
+  status USER-DEFINED NOT NULL DEFAULT 'pending'::report_status,
+  archived boolean NOT NULL DEFAULT false,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT reports_pkey PRIMARY KEY (id),
+  CONSTRAINT reports_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.report_photos (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  report_id bigint NOT NULL,
+  storage_path text NOT NULL,
+  original_name text,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT report_photos_pkey PRIMARY KEY (id),
+  CONSTRAINT report_photos_report_id_fkey FOREIGN KEY (report_id) REFERENCES public.reports(id)
+);
+CREATE TABLE public.volunteer_applications (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  user_id uuid NOT NULL,
+  activity_id bigint NOT NULL,
+  full_name text NOT NULL,
+  date_of_birth date NOT NULL,
+  gender text,
+  mobile_number text NOT NULL,
+  email text NOT NULL,
+  barangay text,
+  status USER-DEFINED NOT NULL DEFAULT 'pending'::application_status,
+  archived boolean NOT NULL DEFAULT false,
+  archived_at timestamp with time zone,
+  submitted_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT volunteer_applications_pkey PRIMARY KEY (id),
+  CONSTRAINT volunteer_applications_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id),
+  CONSTRAINT volunteer_applications_activity_id_fkey FOREIGN KEY (activity_id) REFERENCES public.activities(id)
+);
+CREATE TABLE public.application_photos (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  application_id bigint NOT NULL,
+  storage_path text NOT NULL,
+  original_name text,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT application_photos_pkey PRIMARY KEY (id),
+  CONSTRAINT application_photos_application_id_fkey FOREIGN KEY (application_id) REFERENCES public.volunteer_applications(id)
+);
+CREATE TABLE public.notifications (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  user_id uuid NOT NULL,
+  type text NOT NULL,
+  title text NOT NULL,
+  message text NOT NULL,
+  link text,
+  is_read boolean NOT NULL DEFAULT false,
+  archived boolean NOT NULL DEFAULT false,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT notifications_pkey PRIMARY KEY (id),
+  CONSTRAINT notifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.user_activity_log (
+  id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
+  user_id uuid NOT NULL,
+  type text NOT NULL,
+  item_id bigint,
+  title text NOT NULL,
+  status text,
+  description text,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT user_activity_log_pkey PRIMARY KEY (id),
+  CONSTRAINT user_activity_log_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);

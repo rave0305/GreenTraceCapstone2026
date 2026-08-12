@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/green_surface">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/chatToolbar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/white" android:minHeight="64dp" android:paddingHorizontal="8dp"
+        app:navigationIcon="@drawable/ic_arrow_back_chat" app:title="@string/messages"
+        app:titleTextColor="@color/green_ink" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="20dp" android:paddingTop="18dp"
+        android:paddingEnd="20dp" android:paddingBottom="12dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/chat_heading" android:textColor="@color/green_ink"
+            android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="@string/chat_intro"
+            android:textColor="#68776F" android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="14dp">
+
+        <EditText
+            android:id="@+id/etChatSearch"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_message_input"
+            android:drawableStart="@drawable/ic_search_chat"
+            android:drawablePadding="10dp"
+            android:hint="@string/search_chats"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="15dp"
+            android:textColor="@color/green_ink"
+            android:textColorHint="#86938C" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNewMessage"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/new_message"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="+"
+            android:textSize="24sp"
+            app:backgroundTint="@color/green_primary"
+            app:cornerRadius="20dp" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAddChannel" android:layout_width="match_parent" android:layout_height="50dp"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="12dp"
+        android:text="@string/add_channel" android:textAllCaps="false" android:visibility="gone"
+        app:backgroundTint="@color/admin_avatar_dark" app:cornerRadius="16dp" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:fillViewport="true" android:paddingBottom="24dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/tvChannelsSection" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingStart="20dp" android:paddingTop="8dp" android:paddingEnd="20dp" android:paddingBottom="10dp"
+                    android:text="@string/channels" android:textAllCaps="true" android:textColor="#68776F"
+                    android:textSize="12sp" android:textStyle="bold" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvChannels"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"
+                    android:paddingStart="16dp" android:paddingEnd="16dp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp" android:layout_marginEnd="20dp" android:background="@color/green_outline" />
+                <TextView android:id="@+id/tvDirectMessagesSection" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingStart="20dp" android:paddingTop="18dp" android:paddingEnd="20dp" android:paddingBottom="10dp"
+                    android:text="@string/direct_messages" android:textAllCaps="true" android:textColor="#68776F"
+                    android:textSize="12sp" android:textStyle="bold" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvDirectMessages"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"
+                    android:paddingStart="16dp" android:paddingEnd="16dp" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <TextView android:id="@+id/tvEmptyChats" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:text="@string/no_conversations"
+            android:textColor="#68776F" android:visibility="gone" />
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/chatProgress"
+            android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center"
+            app:indicatorColor="@color/green_primary" />
+    </FrameLayout>
+</LinearLayout>

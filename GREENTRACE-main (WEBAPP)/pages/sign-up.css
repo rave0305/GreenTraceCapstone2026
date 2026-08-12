@@ -1,0 +1,469 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-height: 0;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 1200px;
+  background: white;
+  border-radius: 18px;
+  overflow: none;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Two-column grid layout */
+.login-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+
+/* LEFT COLUMN - Form */
+.form-column {
+  padding: 5px 0 0 65px; /* Slightly reduced padding */
+  position: relative;
+  overflow-y: auto; /* Only scroll if content overflows */
+}
+
+.phone-input {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.country-code {
+  width: 70px;
+  padding: 0;
+  background: #f5f5f5;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #333;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 45px;
+  box-sizing: border-box;
+}
+
+.phone-field {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  height: auto;
+  min-height: 45px;
+  box-sizing: border-box;
+}
+
+input::placeholder,
+textarea::placeholder,
+select:invalid {
+  color: #999;
+  font-size: 13px;
+}
+
+
+/* RIGHT COLUMN - Image */
+
+.image-column {
+  position: relative;
+  background: white;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+}
+
+.side-image {
+  width: 70%;
+  height: auto;
+  max-height: 70%;
+  object-fit: contain;
+  display: block;
+  transform: scaleX(-1);
+  padding-bottom: 20%;
+}
+
+/* Close button */
+.close-btn {
+  font-size: 42px;
+  cursor: pointer;
+  color: #474747;
+  margin-bottom: 16px; /* Reduced margin */
+  display: inline-block;
+  transition: color 0.2s;
+  padding-top: 24px;
+  padding-left: 46px;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+/* Header */
+h1 {
+  font-size: 30px; /* Slightly smaller */
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+/* Form groups */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  padding-right: 40px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.form-group select:hover {
+  border-color: #2e7d32;
+  background-color: #fafafa;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+ 
+/* Style the options to match */
+.form-group select option {
+    padding: 8px 12px;
+    background: white;
+    color: #333;
+}
+
+.form-group select option:hover {
+    background: #f5f5f5;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.required {
+  color: #e53e3e;
+  margin-left: 2px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  transition: all 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+
+input::placeholder {
+  color: #999;
+  font-size: 12px;
+}
+
+/* Password Input */
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input {
+  width: 100%;
+  padding: 12px 14px;
+  padding-right: 45px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  transition: all 0.2s;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: none; /* Hidden by default */
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  z-index: 2;
+  transition: opacity 0.2s;
+}
+
+.toggle-password:hover {
+  opacity: 0.7;
+}
+
+.toggle-password img {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: brightness(0) invert(0);
+}
+
+.eye-off {
+  display: inline; /* Shown by default */
+}
+
+.eye-on {
+  display: none; /* Hidden by default */
+}
+
+/* Show toggle button when input is focused or has content */
+.password-input:focus + .toggle-password,
+.password-input:not(:placeholder-shown) + .toggle-password {
+  display: flex;
+}
+
+/* Terms text */
+.terms {
+  font-size: 11px; /* Smaller */
+  color: #666;
+  line-height: 1.5;
+  margin: 20px 0 16px; /* Reduced margins */
+}
+
+.terms a {
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.terms a:hover {
+  text-decoration: underline;
+}
+
+/* Create account button */
+.create-btn {
+  width: 100%;
+  padding: 14px; /* Reduced padding */
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px; /* Slightly smaller */
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 16px; /* Reduced margin */
+}
+
+.complete-address {
+  width: 100%;
+  font-family: "Inter", sans-serif;
+}
+
+.create-btn:hover {
+  background: #1b5e20;
+  transform: translateY(-1px);
+}
+
+/* Sign in link */
+.signin-link {
+  text-align: center;
+  font-size: 13px; /* Smaller */
+  color: #666;
+  padding-bottom: 42px;
+}
+
+.signin-link a {
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.signin-link a:hover {
+  text-decoration: underline;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 280px;
+  max-width: calc(100% - 32px);
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #d32f2f;
+  color: #fff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+  font-size: 14px;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toast-close {
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 0 0 10px;
+}
+
+@media (max-width: 1240px) {
+  .login-container {
+    max-width: 95%;
+    margin: 0 auto;
+  }
+}
+
+.login-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+
+.form-column {
+  padding: 5px 0 0 65px;
+  position: relative;
+  overflow-y: auto;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.6s linear infinite;
+  margin-right: 6px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 900px) {
+  .login-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .login-container {
+    margin: 0 12px;
+    max-width: 800px;
+    width: calc(100% - 24px);
+  }
+
+  .image-column {
+    display: none; /* Hide image on mobile */
+  }
+
+  .form-column {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .login-container {
+    margin: 0 12px;
+    overflow: hidden;
+  }
+
+  .form-column {
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}

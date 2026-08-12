@@ -1,0 +1,278 @@
+<resources>
+    <string name="messages">Messages</string>
+    <string name="chat_heading">Community conversations</string>
+    <string name="chat_intro">Connect through channels and direct messages.</string>
+    <string name="no_conversations">No conversations yet.</string>
+    <string name="start_conversation">Start the conversation!</string>
+    <string name="type_message">Type your message…</string>
+    <string name="send">Send message</string>
+    <string name="channels">Channels</string>
+    <string name="direct_messages">Direct Messages</string>
+    <string name="search_chats">Search channels and messages</string>
+    <string name="new_message">New message</string>
+    <string name="new_private_message">New private message</string>
+    <string name="find_people_hint">Search for a GreenTrace user to start a conversation.</string>
+    <string name="search_people">Search users</string>
+    <string name="message_action">MESSAGE</string>
+    <string name="add_channel">+ Add Channel</string>
+    <string name="create_channel">Create channel</string>
+    <string name="channel_name">Channel name</string>
+    <string name="channel_description">Description (optional)</string>
+    <string name="create_a_channel">Create a channel</string>
+    <string name="channel_name_label">Channel Name</string>
+    <string name="channel_name_example">Channel name (e.g., general)</string>
+    <string name="channel_type">Channel Type</string>
+    <string name="channel_description_example">Write your channel description here</string>
+    <string name="channel_tip">Channels are places where you chat about different topics. Pick a name that’s easy to find and clearly explains what it’s about!</string>
+    <string name="visibility">Visibility</string>
+    <string name="public_channel_option">Public\nAll active users</string>
+    <string name="private_channel_option">Private\nOnly invited users</string>
+    <string name="create">Create</string>
+    <string name="app_name">GreenTrace (Volunteer App)</string>
+
+    <string name="welcome_to_greentrace">GreenTrace</string>
+    <string name="login_subtitle">Volunteer for a greener future.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="logging_in">Logging in…</string>
+    <string name="loading_account">Loading your account…</string>
+    <string name="no_account_register">No account yet? Register here</string>
+
+    <string name="create_account">Create Account</string>
+    <string name="full_name">Full Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="register">Register</string>
+    <string name="back_to_login">Back to Login</string>
+
+    <string name="dashboard_welcome">Welcome, Volunteer!</string>
+    <string name="dashboard_welcome_back">Welcome back,</string>
+    <string name="dashboard_volunteer_name">ALFONSO, Aaron Justine D.</string>
+    <string name="about_greentrace">About GreenTrace</string>
+    <string name="intro_description">GreenTrace supports environmental protection and reforestation by helping volunteers learn, report incidents quickly, and join tree planting activities. Every action contributes to healthier forests and stronger communities.</string>
+
+    <string name="environmental_awareness">Environmental Awareness</string>
+    <string name="report_incident">Report Incident</string>
+    <string name="tree_planting_activities">Tree Planting Activities</string>
+
+    <string name="home">Home</string>
+    <string name="awareness">Awareness</string>
+    <string name="learn">Learn</string>
+    <string name="report">Report</string>
+    <string name="activities">Activities</string>
+    <string name="profile">Profile</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="ar_planting_distance">AR Planting Distance</string>
+    <string name="home_ar_distance">AR Distance</string>
+    <string name="tree_species">Tree Species</string>
+    <string name="ar_hint">Point your camera at the ArUco marker on the ground to set the planting origin.</string>
+    <string name="ar_marker_searching">Searching for Marker...</string>
+    <string name="ar_marker_detected">Marker Detected</string>
+    <string name="ar_setup_mode">AR setup</string>
+    <string name="ar_controls">AR CONTROLS · DRAG TO MINIMIZE</string>
+    <string name="ar_toggle_controls">Expand or minimize AR controls</string>
+    <string name="ar_mode_without_tree">No existing tree (show base tree)</string>
+    <string name="ar_mode_existing_tree">Existing tree (hide base tree)</string>
+    <string name="ar_no_tree_instructions">Attach the marker to a pole or another stable object. A 3D base tree will appear at the marker.</string>
+    <string name="ar_existing_tree_instructions">Attach the marker to the existing tree. The base tree model will stay hidden.</string>
+    <string name="planting_distance_label">Recommended planting distance</string>
+    <string name="place_first_tree">Place First Tree</string>
+    <string name="use_existing_tree_as_base">Use Existing Tree as Base</string>
+    <string name="next_tree">Next Tree</string>
+    <string name="reset_trees">Reset</string>
+    <string name="ar_camera_permission_required">Camera permission is required for the AR planting distance guide.</string>
+    <string name="ar_camera_error">Unable to start the camera preview.</string>
+    <string name="ar_camera_unavailable">No camera is available on this device.</string>
+    <string name="ar_opencv_init_failed">OpenCV failed to load. Marker detection is unavailable.</string>
+    <string name="ar_tree_model_missing">Add assets/models/tree.glb to render placed trees in AR.</string>
+    <string name="decrease_distance">Decrease distance</string>
+    <string name="increase_distance">Increase distance</string>
+    <string name="minus">-</string>
+    <string name="plus">+</string>
+    <string name="back">Back</string>
+    <string name="view_details">View Details</string>
+    <string name="activity_details">Activity Details</string>
+    <string name="topic_details">Topic Details</string>
+    <string name="upcoming_activities">Upcoming Activities</string>
+    <string name="no_upcoming_activities">No upcoming activities are currently scheduled.</string>
+    <string name="unable_to_load_home_data">Unable to load current activity data. Please try again.</string>
+    <string name="see_all">See all</string>
+    <string name="stat_trees_planted_number">9,020</string>
+    <string name="stat_trees_planted_label">Trees Planted</string>
+    <string name="stat_participants_label">Participants</string>
+    <string name="stat_active_areas_number">5</string>
+    <string name="stat_active_areas_label">Active Areas</string>
+    <string name="stat_upcoming_number">4</string>
+    <string name="stat_upcoming_label">Upcoming</string>
+    <string name="date_apr_15">15\nAPR</string>
+    <string name="date_apr_12">12\nAPR</string>
+    <string name="upcoming_1_title">Mangrove Cleanup Drive</string>
+    <string name="upcoming_1_location">At Morong Coastline</string>
+    <string name="upcoming_2_title">Forest Health Monitoring</string>
+    <string name="upcoming_2_location">At Mt. Natib Buffer Zone</string>
+
+    <string name="awareness_image">Environmental awareness image</string>
+    <string name="card_title_forest_guardians">Protecting Forest Guardians</string>
+    <string name="card_desc_forest_guardians">Healthy forests help regulate climate, protect biodiversity, and secure clean water for nearby communities.</string>
+    <string name="card_title_reforestation">Why Reforestation Matters</string>
+    <string name="card_desc_reforestation">Planting native trees restores habitats and prevents soil erosion while improving air quality.</string>
+    <string name="card_title_report_fast">Report Issues Early</string>
+    <string name="card_desc_report_fast">Quick incident reporting allows local teams to respond faster to illegal cutting and fire hazards.</string>
+    <string name="card_title_community">Community Action Works</string>
+    <string name="card_desc_community">When communities join together, conservation projects become more sustainable and impactful.</string>
+    <string name="card_title_tree_species">Tree Species</string>
+    <string name="card_desc_tree_species">Discover the native trees that make our forests thrive and learn how to identify them.</string>
+    <string name="awareness_detail_forest_guardians">Forests are natural climate protectors. They absorb carbon, regulate rainfall patterns, and support species that keep ecosystems balanced. Protecting mature forests is one of the most cost-effective ways to reduce climate risks and conserve biodiversity. Healthy forests also prevent soil erosion, support clean water supplies, and provide food and shelter for many wildlife species.</string>
+    <string name="awareness_subtitle_forest_guardians">Understanding the vital role of mature forest ecosystems</string>
+    <string name="awareness_key_facts_forest_guardians">Key Facts About Forest Protection</string>
+    <string name="awareness_key_facts_details_forest_guardians">• Forests cover about 31% of the world\'s land area\n• They absorb 2.4 billion tons of CO₂ annually\n• Support over 80% of terrestrial biodiversity\n• Provide ecosystem services worth $125 trillion yearly</string>
+    <string name="awareness_call_to_action_forest_guardians">How You Can Help Protect Forests</string>
+    <string name="awareness_call_to_action_details_forest_guardians">Support sustainable forestry practices, reduce paper consumption, and participate in local conservation efforts. Every action counts in preserving these vital ecosystems for future generations.</string>
+
+    <string name="awareness_detail_reforestation">Reforestation brings degraded landscapes back to life. Planting native species improves soil quality, restores wildlife habitats, and helps reduce flooding by improving water absorption. Long-term care such as watering, weeding, and monitoring is essential for seedling survival. When volunteers nurture new trees, they help rebuild ecological corridors and strengthen communities against drought and landslides.</string>
+    <string name="awareness_subtitle_reforestation">Restoring degraded lands through strategic tree planting</string>
+    <string name="awareness_key_facts_reforestation">Why Reforestation Works</string>
+    <string name="awareness_key_facts_details_reforestation">• 350 million hectares of degraded land worldwide\n• Proper reforestation can increase biodiversity by 50%\n• Trees can reduce soil erosion by up to 90%\n• Mature trees can absorb 48 pounds of CO₂ per year</string>
+    <string name="awareness_call_to_action_reforestation">Get Involved in Reforestation</string>
+    <string name="awareness_call_to_action_details_reforestation">Join local tree-planting events, learn about native species, and support organizations working on large-scale restoration projects. Your participation helps create healthier, more resilient landscapes.</string>
+
+    <string name="awareness_detail_report_fast">Early reporting helps response teams prevent wider damage. Accurate reports with location, photos, and brief descriptions improve coordination and allow authorities or local volunteers to take action quickly, especially for fire hazards, illegal cutting, and pollution. Timely community alerts can help protect vulnerable habitats before problems spread.</string>
+    <string name="awareness_subtitle_report_fast">The importance of timely environmental incident reporting</string>
+    <string name="awareness_key_facts_report_fast">Impact of Early Reporting</string>
+    <string name="awareness_key_facts_details_report_fast">• Early detection can prevent 70% of forest fires\n• Quick response saves millions in cleanup costs\n• Community reports help protect 85% of endangered species habitats\n• Digital reporting reaches authorities 3x faster than traditional methods</string>
+    <string name="awareness_call_to_action_report_fast">Become an Environmental Watchdog</string>
+    <string name="awareness_call_to_action_details_report_fast">Download our reporting app, learn to identify environmental threats, and share accurate information with local authorities. Your vigilance helps protect our shared natural resources.</string>
+
+    <string name="awareness_detail_community">Conservation becomes stronger when local residents, schools, and organizations collaborate. Community-led programs improve participation, build ownership, and create sustainable practices such as regular cleanup drives, tree maintenance schedules, and habitat restoration projects. Shared education and volunteer events help neighbors stay engaged long after campaigns end.</string>
+    <string name="awareness_subtitle_community">Building sustainable conservation through community collaboration</string>
+    <string name="awareness_key_facts_community">Community Conservation Success</string>
+    <string name="awareness_key_facts_details_community">• Community-led projects are 2x more likely to succeed\n• Local participation increases conservation effectiveness by 40%\n• Community programs create 3x more volunteer opportunities\n• Collaborative efforts build stronger environmental awareness</string>
+    <string name="awareness_call_to_action_community">Join Your Local Conservation Community</string>
+    <string name="awareness_call_to_action_details_community">Connect with local environmental groups, organize neighborhood cleanups, and participate in community education events. Together, we can create lasting positive change in our environment.</string>
+
+    <string name="awareness_detail_tree_species">Philippine forests are home to diverse tree species that play crucial roles in our ecosystem. Each species has unique characteristics, uses, and ecological importance. Understanding these trees helps us appreciate their value and protect them effectively.</string>
+    <string name="awareness_subtitle_tree_species">Exploring the diverse tree species of Philippine forests</string>
+    <string name="awareness_key_facts_tree_species">Philippine Forest Diversity</string>
+    <string name="awareness_key_facts_details_tree_species">• Over 3,000 tree species in the Philippines\n• 25% are endemic to the country\n• Many species have commercial and medicinal value\n• Each species plays unique ecological roles</string>
+
+    <!-- Tree Species Details -->
+    <string name="species_narra">Narra</string>
+    <string name="species_narra_scientific">Pterocarpus indicus</string>
+    <string name="species_narra_description">Narra is the national tree of the Philippines, known for its beautiful reddish wood and resilience. It grows up to 30 meters tall and produces vibrant flowers.</string>
+    <string name="species_narra_importance">• National tree symbol of the Philippines\n• Excellent timber for furniture and construction\n• Medicinal properties in bark and leaves\n• Important for watershed protection</string>
+    <string name="species_narra_fun_fact">Narra trees can live for over 200 years and were once used as boundary markers during the Spanish colonial period.</string>
+
+    <string name="species_mahogany">Mahogany</string>
+    <string name="species_mahogany_scientific">Swietenia mahagoni</string>
+    <string name="species_mahogany_description">Mahogany is prized for its rich, reddish-brown wood that polishes to a high luster. It grows rapidly and provides excellent shade.</string>
+    <string name="species_mahogany_importance">• Valued timber for furniture and musical instruments\n• Fast-growing for reforestation projects\n• Provides shade in urban areas\n• Important for carbon sequestration</string>
+    <string name="species_mahogany_fun_fact">Mahogany wood was so valuable that it helped fund the American Revolution when used for shipbuilding.</string>
+
+    <string name="species_lauan">Lauan</string>
+    <string name="species_lauan_scientific">Shorea spp.</string>
+    <string name="species_lauan_description">Lauan refers to several species of Shorea trees that dominate Philippine forests. They produce valuable timber and support diverse wildlife.</string>
+    <string name="species_lauan_importance">• Primary source of Philippine timber exports\n• Supports diverse forest ecosystems\n• Important for biodiversity conservation\n• Used in construction and furniture</string>
+    <string name="species_lauan_fun_fact">There are over 40 species of Lauan in the Philippines, making it one of the most diverse tree genera in the country.</string>
+
+    <string name="species_apitong">Apitong</string>
+    <string name="species_apitong_scientific">Dipterocarpus grandiflorus</string>
+    <string name="species_apitong_description">Apitong is a large dipterocarp tree that can reach heights of 40 meters. It produces winged seeds and has thick, durable bark.</string>
+    <string name="species_apitong_importance">• Excellent timber for construction and boat building\n• Important for resin production\n• Supports canopy wildlife habitats\n• Helps prevent soil erosion</string>
+    <string name="species_apitong_fun_fact">Apitong trees produce a resin called "apitong" which was traditionally used for caulking boats and as varnish.</string>
+
+    <string name="species_fire_tree">Fire Tree</string>
+    <string name="species_fire_tree_scientific">Delonix regia</string>
+    <string name="species_fire_tree_description">The Fire Tree, also known as Royal Poinciana, is famous for its brilliant red-orange flowers that bloom profusely during dry season.</string>
+    <string name="species_fire_tree_importance">• Ornamental tree for landscaping\n• Provides shade in urban areas\n• Attracts pollinators and birds\n• Drought-resistant for arid regions</string>
+    <string name="species_fire_tree_fun_fact">The Fire Tree blooms during the hottest months when most other trees are dormant, earning it the nickname "fire tree."</string>
+
+    <string name="become_volunteer">Become a Volunteer</string>
+    <string name="activities_intro">Join upcoming volunteer opportunities near your area.</string>
+    <string name="join">Join</string>
+    <string name="joined_activity">You joined: %1$s</string>
+
+    <string name="report_intro">Help us act faster by sharing accurate incident details.</string>
+    <string name="upload_image">Upload / Select Image</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="selected_photo_count">Photos: %1$d/%2$d</string>
+    <string name="select_category">Select Category</string>
+    <string name="description">Description</string>
+    <string name="submit_report">Submit Report</string>
+    <string name="incident_location">Exact incident location</string>
+    <string name="select_on_map">Select location on map</string>
+    <string name="tap_to_select_on_map">Tap to select location on map</string>
+    <string name="select_incident_location">Select Incident Location</string>
+    <string name="map_picker_hint">Zoom and tap the exact incident location to place the marker.</string>
+    <string name="no_location_selected">No location selected</string>
+    <string name="coordinate_preview">Latitude: %.6f\nLongitude: %.6f</string>
+    <string name="selected_coordinates">Latitude: %.6f, Longitude: %.6f</string>
+    <string name="tap_map_first">Tap a location on the map first.</string>
+    <string name="use_this_location">Use This Location</string>
+    <string name="category_illegal_cutting">Illegal Cutting</string>
+    <string name="category_damaged_trees">Damaged Trees</string>
+    <string name="category_fire_hazard">Fire Hazard</string>
+    <string name="upload_placeholder">Image picker placeholder (UI only)</string>
+    <string name="report_submitted_message">Incident report submitted (UI demo).</string>
+
+    <string name="sample_name">Alex Rivera</string>
+    <string name="sample_email">alex.rivera@example.com</string>
+    <string name="activities_joined_stat">Activities Joined: 4</string>
+    <string name="logout">Logout</string>
+
+    <!-- Tree planting registration -->
+    <string name="tree_planting_registration">Tree Planting Registration</string>
+    <string name="confirm_registration">Confirm Registration</string>
+    <string name="contact_number">Contact Number</string>
+    <string name="address">Address</string>
+    <string name="notes">Notes</string>
+    <string name="registration_submitted_demo">Registration submitted for %1$s (UI demo)!</string>
+
+    <!-- Profile fields -->
+    <string name="save_profile">Save Profile</string>
+    <string name="contact">Contact</string>
+    <string name="city_barangay">City / Barangay</string>
+    <string name="emergency_contact">Emergency Contact</string>
+    <string name="bio">About / Notes</string>
+    <string name="profile_saved_demo">Profile saved (UI demo).</string>
+
+    <!-- Profile menu strings -->
+    <string name="edit_profile">Edit Profile</string>
+    <string name="edit_profile_desc">Update your picture, name, email, and contact details.</string>
+    <string name="verify_profile">Verify Profile</string>
+    <string name="verify_profile_desc">Upload an ID to verify your volunteer account.</string>
+    <string name="change_password">Change Password</string>
+    <string name="change_password_desc">Update your account password.</string>
+    <string name="upload_id_image">Upload ID Image</string>
+    <string name="verify_profile_upload_demo">ID upload (UI demo).</string>
+    <string name="profile_picture">Profile picture</string>
+    <string name="invalid_profile_picture">Choose a JPEG, PNG, or WebP image up to 15 MB.</string>
+    <string name="choose_profile_photo">Choose profile photo</string>
+    <string name="choose_from_gallery">Choose from gallery</string>
+    <string name="take_photo">Take a photo</string>
+    <string name="camera_permission_required">Camera permission is required to take a profile photo.</string>
+    <string name="unable_to_open_camera">Unable to open the camera.</string>
+    <string name="passwords_must_match">Passwords must match</string>
+    <string name="password_changed_demo">Password changed (UI demo).</string>
+    <string name="current_password">Current Password</string>
+    <string name="new_password">New Password</string>
+
+    <!-- Accessibility/contentDescription strings added for ImageView/ImageButton -->
+    <string name="forward">Forward</string>
+    <string name="edit_profile_icon">Edit profile</string>
+    <string name="verify_profile_icon">Verify profile</string>
+    <string name="change_password_icon">Change password</string>
+
+    <!-- Missing strings for meet-up point and Join Activity button -->
+    <string name="meet_up_point">Meet-up Point</string>
+    <string name="join_activity">Join Activity</string>
+
+    <!-- Short label strings -->
+    <string name="date_label">Date</string>
+    <string name="time_label">Time</string>
+    <string name="location_label">Location</string>
+    <string name="participants_label">Participants</string>
+
+    <!-- Call to action strings for Tree Species (added to fix unresolved references) -->
+    <string name="awareness_call_to_action_tree_species">Learn About Tree Species</string>
+    <string name="awareness_call_to_action_details_tree_species">Explore our native tree species gallery to learn identification, ecological roles, and conservation status. Knowledge helps us protect these vital forest resources.</string>
+</resources>

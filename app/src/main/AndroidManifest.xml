@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:usesCleartextTraffic="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/logo"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/logo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GreenTraceCapstone"
+        tools:targetApi="31">
+        <activity android:name=".ChatConversationActivity" />
+        <activity android:name=".ChatActivity" />
+        <activity android:name=".AwarenessDetailsActivity" />
+        <activity
+            android:name=".AugmentedRealityActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".ActivityDetailsActivity" />
+        <activity android:name=".ProfileActivity" />
+        <activity android:name=".ReportActivity" />
+        <activity android:name=".MapPickerActivity" />
+        <activity android:name=".ActivitiesActivity" />
+        <activity android:name=".AwarenessActivity" />
+        <activity android:name=".EditProfileActivity" />
+        <activity android:name=".VerifyProfileActivity" />
+        <activity android:name=".ChangePasswordActivity" />
+        <activity android:name=".TreeSpeciesActivity" />
+        <activity android:name=".TreeSpeciesDetailActivity" />
+        <activity android:name=".MainActivity" />
+        <activity
+            android:name=".StartupActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".RegisterActivity" />
+        <activity android:name=".TreePlantingRegistrationActivity" />
+        <activity android:name=".LoginActivity" />
+
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

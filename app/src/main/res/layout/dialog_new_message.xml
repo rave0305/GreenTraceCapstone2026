@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:background="@color/white"
+    android:orientation="vertical" android:padding="20dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_private_message"
+        android:textColor="@color/green_ink" android:textSize="20sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:text="@string/find_people_hint" android:textColor="#68776F" android:textSize="13sp" />
+    <EditText android:id="@+id/etPeopleSearch" android:layout_width="match_parent" android:layout_height="50dp"
+        android:layout_marginTop="16dp" android:background="@drawable/bg_message_input" android:drawableStart="@drawable/ic_search_chat"
+        android:drawablePadding="10dp" android:hint="@string/search_people" android:inputType="text" android:maxLines="1"
+        android:paddingHorizontal="15dp" android:textColor="@color/green_ink" android:textColorHint="#86938C" />
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/peopleProgress"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPeople" android:layout_width="match_parent"
+        android:layout_height="320dp" android:layout_marginTop="8dp" />
+</LinearLayout>

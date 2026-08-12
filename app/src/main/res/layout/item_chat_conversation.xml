@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="@color/white" app:cardCornerRadius="18dp" app:cardElevation="0dp"
+    app:strokeColor="@color/green_outline" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:minHeight="82dp" android:orientation="horizontal" android:padding="14dp">
+        <FrameLayout android:layout_width="48dp" android:layout_height="48dp">
+            <ImageView android:id="@+id/ivChatAvatar" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_chat_avatar" android:clipToOutline="true"
+                android:contentDescription="@string/profile_picture" android:scaleType="centerCrop" android:visibility="gone" />
+            <TextView android:id="@+id/tvChatAvatar" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_chat_avatar" android:gravity="center" android:text="#"
+                android:textColor="@color/white" android:textSize="19sp" android:textStyle="bold" />
+        </FrameLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvChatTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:ellipsize="end" android:maxLines="1" android:textColor="@color/green_ink"
+                android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvChatPreview" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:ellipsize="end" android:maxLines="1"
+                android:textColor="#68776F" android:textSize="13sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvUnreadCount" android:layout_width="wrap_content" android:layout_height="24dp"
+            android:layout_marginStart="8dp" android:background="@drawable/bg_unread_badge" android:gravity="center"
+            android:minWidth="24dp" android:paddingHorizontal="6dp" android:textColor="@color/white"
+            android:textSize="11sp" android:textStyle="bold" android:visibility="gone" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
