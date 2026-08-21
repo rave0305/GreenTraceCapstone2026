@@ -64,10 +64,10 @@ class ChatConversationActivity : AppCompatActivity() {
         if (showProgress) progress.visibility = View.VISIBLE
         runCatching { SupabaseRepository.getChatMessages(conversationId) }
             .onSuccess { messages ->
-                val changed = adapter.itemCount != messages.size
+                val changed = adapter.messageCount != messages.size
                 adapter.submitList(messages)
                 findViewById<TextView>(R.id.tvEmptyMessages).visibility = if (messages.isEmpty()) View.VISIBLE else View.GONE
-                if (changed && messages.isNotEmpty()) list.scrollToPosition(messages.lastIndex)
+                if (changed && messages.isNotEmpty()) list.scrollToPosition(adapter.itemCount - 1)
                 runCatching { SupabaseRepository.markConversationRead(conversationId) }
             }
             .onFailure { if (showProgress) Toast.makeText(this@ChatConversationActivity, it.message ?: "Unable to load conversation", Toast.LENGTH_LONG).show() }

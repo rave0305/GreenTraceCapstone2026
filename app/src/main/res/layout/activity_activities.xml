@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@android:color/white"
+        android:background="@color/app_surface"
         android:elevation="0dp"
         app:itemIconSize="22dp"
         app:itemIconTint="@null"
@@ -59,11 +59,49 @@
             android:text="@string/activities_intro"
             android:textColor="@color/green_text_secondary" />
 
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/activityFilterGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="8dp"
+            app:checkedButton="@id/btnUpcomingActivities"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUpcomingActivities"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/upcoming" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPastActivities"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/past" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvEmptyActivities"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/no_upcoming_activities"
+            android:textColor="@color/green_text_secondary"
             android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView

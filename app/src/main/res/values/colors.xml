@@ -17,4 +17,9 @@
     <color name="green_surface_variant">#EEF5EF</color>
     <color name="admin_avatar_dark">#343A3D</color>
     <color name="green_secondary_modern">#5B8265</color>
+    <color name="app_surface">#FFFFFFFF</color>
+    <color name="notification_submitted">#1976D2</color>
+    <color name="notification_approved">#2E7D32</color>
+    <color name="notification_rejected">#C62828</color>
+    <color name="notification_report">#F9A825</color>
 </resources>

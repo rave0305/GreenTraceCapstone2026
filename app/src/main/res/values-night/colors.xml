@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green_primary">#72C77A</color>
+    <color name="green_primary_variant">#4FA95A</color>
+    <color name="green_secondary">#79BD80</color>
+    <color name="green_background">#17351F</color>
+    <color name="green_dark">#D9F1DD</color>
+    <color name="green_text_secondary">#AFC5B4</color>
+    <color name="green_surface">#0B1F12</color>
+    <color name="green_ink">#E2F0E5</color>
+    <color name="green_outline">#3F6047</color>
+    <color name="green_container">#244A2D</color>
+    <color name="green_surface_variant">#1D3A24</color>
+    <color name="green_secondary_modern">#9BC2A3</color>
+    <color name="app_surface">#122B19</color>
+    <color name="white_smoke">#193620</color>
+    <color name="black">#FFF1F4F2</color>
+</resources>

@@ -6,7 +6,7 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/chatToolbar" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:background="@color/white" android:minHeight="64dp" android:paddingHorizontal="8dp"
+        android:background="@color/app_surface" android:minHeight="64dp" android:paddingHorizontal="8dp"
         app:navigationIcon="@drawable/ic_arrow_back_chat" app:title="@string/messages"
         app:titleTextColor="@color/green_ink" />
 

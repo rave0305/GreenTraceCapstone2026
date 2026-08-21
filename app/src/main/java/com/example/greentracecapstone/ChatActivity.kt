@@ -3,6 +3,7 @@ package com.example.greentracecapstone
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import androidx.core.content.ContextCompat
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -114,7 +115,7 @@ class ChatActivity : AppCompatActivity() {
         view.findViewById<EditText>(R.id.etPeopleSearch).addTextChangedListener(simpleWatcher(::searchPeople))
         dialog.setOnDismissListener { searchJob?.cancel(); activePeopleDialog = null }
         dialog.show()
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.WHITE))
+        dialog.window?.setBackgroundDrawable(ColorDrawable(ContextCompat.getColor(this, R.color.app_surface)))
         searchPeople("")
     }
 
@@ -134,7 +135,7 @@ class ChatActivity : AppCompatActivity() {
             .setView(view)
             .create()
         dialog.setOnShowListener {
-            dialog.window?.setBackgroundDrawable(ColorDrawable(Color.WHITE))
+            dialog.window?.setBackgroundDrawable(ColorDrawable(ContextCompat.getColor(this, R.color.app_surface)))
             view.findViewById<View>(R.id.btnCancelChannel).setOnClickListener { dialog.dismiss() }
             view.findViewById<View>(R.id.btnCreateChannel).setOnClickListener {
                 val name = view.findViewById<EditText>(R.id.etChannelName).text.toString().trim()

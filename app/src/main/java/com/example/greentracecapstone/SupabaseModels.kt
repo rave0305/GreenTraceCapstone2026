@@ -11,12 +11,18 @@ data class ProfileRecord(
     @SerialName("phone_number") val phoneNumber: String? = null,
     @SerialName("barangay_id") val barangayId: Long? = null,
     @SerialName("avatar_url") val avatarUrl: String? = null,
+    @SerialName("dark_mode") val darkMode: Boolean = false,
     val role: String = "user"
 )
 
 @Serializable
 data class AvatarUpdate(
     @SerialName("avatar_url") val avatarUrl: String?
+)
+
+@Serializable
+data class ThemePreferenceUpdate(
+    @SerialName("dark_mode") val darkMode: Boolean
 )
 
 @Serializable
@@ -87,7 +93,8 @@ data class ReportPhotoInsert(
 
 @Serializable
 data class VolunteerApplicationRecord(
-    @SerialName("activity_id") val activityId: Long
+    @SerialName("activity_id") val activityId: Long,
+    val status: String = "pending"
 )
 
 @Serializable
@@ -100,6 +107,16 @@ data class VolunteerApplicationInsert(
     @SerialName("mobile_number") val mobileNumber: String,
     val email: String,
     val barangay: String
+)
+
+@Serializable
+data class VolunteerApplicationInsertResult(val id: Long)
+
+@Serializable
+data class ApplicationPhotoInsert(
+    @SerialName("application_id") val applicationId: Long,
+    @SerialName("storage_path") val storagePath: String,
+    @SerialName("original_name") val originalName: String? = null
 )
 
 @Serializable
@@ -130,6 +147,7 @@ data class ChatMessageRecord(
     @SerialName("reply_to_id") val replyToId: Long? = null,
     @SerialName("is_pinned") val isPinned: Boolean = false,
     @SerialName("edited_at") val editedAt: String? = null,
+    @SerialName("receipt_status") val receiptStatus: String? = null,
     @SerialName("created_at") val createdAt: String
 )
 
@@ -154,3 +172,19 @@ data class ChatPerson(
 data class ChatConversationId(
     @SerialName("conversation_id") val conversationId: Long
 )
+
+@Serializable
+data class NotificationRecord(
+    val id: Long,
+    val type: String,
+    val title: String,
+    val message: String,
+    val destination: String? = null,
+    @SerialName("entity_id") val entityId: Long? = null,
+    @SerialName("is_read") val isRead: Boolean = false,
+    val archived: Boolean = false,
+    @SerialName("created_at") val createdAt: String
+)
+
+@Serializable data class NotificationReadUpdate(@SerialName("is_read") val isRead: Boolean)
+@Serializable data class NotificationArchiveUpdate(val archived: Boolean)

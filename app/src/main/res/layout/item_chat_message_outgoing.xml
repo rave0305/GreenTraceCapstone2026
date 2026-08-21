@@ -12,4 +12,8 @@
         <TextView android:id="@+id/tvMessageTime" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="end" android:layout_marginTop="4dp" android:textColor="#CDE5D7" android:textSize="10sp" />
     </LinearLayout>
+    <TextView android:id="@+id/tvMessageReceipt" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="end" android:layout_marginTop="3dp" android:layout_marginEnd="10dp"
+        android:text="@string/message_sent" android:textColor="@color/green_primary"
+        android:textSize="10sp" android:textStyle="bold" />
 </LinearLayout>

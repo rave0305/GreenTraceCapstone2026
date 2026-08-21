@@ -12,6 +12,7 @@ import java.util.UUID
 
 object SupabaseRepository {
     private const val PROFILE_PICTURES_BUCKET = "profile-pictures"
+    private const val APPLICATION_EVIDENCE_BUCKET = "application-evidence"
     private val supabase get() = SupabaseProvider.client
 
     suspend fun signUp(
@@ -37,24 +38,19 @@ object SupabaseRepository {
 
     suspend fun completeRegisteredProfile(phoneNumber: String, barangayId: Long) {
         val userId = currentUserId() ?: return
-        supabase.from("profiles").update(
-            RegistrationProfileUpdate(phoneNumber, barangayId)
-        ) {
+        supabase.from("users_tbl").update(RegistrationProfileUpdate(phoneNumber, barangayId)) {
             filter { eq("id", userId) }
         }
     }
 
-    suspend fun signIn(email: String, password: String) =
-        supabase.auth.signInWith(Email) {
-            this.email = email
-            this.password = password
-        }
+    suspend fun signIn(email: String, password: String) = supabase.auth.signInWith(Email) {
+        this.email = email
+        this.password = password
+    }
 
     suspend fun getCurrentProfile(): ProfileRecord {
         val userId = requireNotNull(supabase.auth.currentUserOrNull()).id
-        return supabase.from("profiles")
-            .select { filter { eq("id", userId) } }
-            .decodeSingle()
+        return supabase.from("users_tbl").select { filter { eq("id", userId) } }.decodeSingle()
     }
 
     suspend fun signOut() = supabase.auth.signOut()
@@ -65,9 +61,7 @@ object SupabaseRepository {
 
     suspend fun updateProfile(firstName: String, lastName: String, phoneNumber: String, barangayId: Long) {
         val userId = requireNotNull(currentUserId())
-        supabase.from("profiles").update(
-            ProfileUpdate(firstName, lastName, phoneNumber.ifBlank { null }, barangayId)
-        ) {
+        supabase.from("users_tbl").update(ProfileUpdate(firstName, lastName, phoneNumber.ifBlank { null }, barangayId)) {
             filter { eq("id", userId) }
         }
     }
@@ -76,15 +70,18 @@ object SupabaseRepository {
         supabase.auth.updateUser { this.email = email }
     }
 
+    suspend fun updateThemePreference(darkMode: Boolean) {
+        val userId = requireNotNull(currentUserId())
+        supabase.from("users_tbl").update(ThemePreferenceUpdate(darkMode)) { filter { eq("id", userId) } }
+    }
+
     suspend fun uploadProfilePicture(imageBytes: ByteArray): String {
         val userId = requireNotNull(currentUserId())
         val path = "$userId/avatar.jpg"
         val bucket = supabase.storage.from(PROFILE_PICTURES_BUCKET)
         bucket.upload(path, imageBytes) { upsert = true }
         val avatarUrl = "${bucket.publicUrl(path)}?v=${System.currentTimeMillis()}"
-        supabase.from("profiles").update(AvatarUpdate(avatarUrl)) {
-            filter { eq("id", userId) }
-        }
+        supabase.from("users_tbl").update(AvatarUpdate(avatarUrl)) { filter { eq("id", userId) } }
         return avatarUrl
     }
 
@@ -92,9 +89,7 @@ object SupabaseRepository {
         val userId = requireNotNull(currentUserId())
         val path = "$userId/avatar.jpg"
         runCatching { supabase.storage.from(PROFILE_PICTURES_BUCKET).delete(path) }
-        supabase.from("profiles").update(AvatarUpdate(null)) {
-            filter { eq("id", userId) }
-        }
+        supabase.from("users_tbl").update(AvatarUpdate(null)) { filter { eq("id", userId) } }
     }
 
     suspend fun changePassword(currentPassword: String, newPassword: String) {
@@ -122,6 +117,10 @@ object SupabaseRepository {
         supabase.from("tree_species").select().decodeList()
 
     suspend fun isParticipating(activityId: Long): Boolean {
+        return getVolunteerApplicationStatus(activityId) != null
+    }
+
+    suspend fun getVolunteerApplicationStatus(activityId: Long): String? {
         val userId = requireNotNull(currentUserId())
         return supabase.from("volunteer_applications")
             .select {
@@ -132,20 +131,28 @@ object SupabaseRepository {
                 }
             }
             .decodeList<VolunteerApplicationRecord>()
-            .isNotEmpty()
+            .firstOrNull()
+            ?.status
     }
 
     suspend fun submitVolunteerApplication(
         activityId: Long,
-        fullName: String,
         dateOfBirth: String,
-        gender: String,
-        mobileNumber: String,
-        email: String,
-        municipality: String,
-        barangay: String
-    ) {
-        supabase.from("volunteer_applications").insert(
+        gender: String
+    ): Long {
+        val profile = getCurrentProfile()
+        val email = requireNotNull(currentUserEmail()).trim()
+        val barangay = profile.barangayId?.let { barangayId ->
+            getBarangays().firstOrNull { it.id == barangayId }?.name
+        }.orEmpty()
+        val fullName = listOf(profile.firstName, profile.lastName)
+            .filter { it.isNotBlank() }
+            .joinToString(" ")
+        val mobileNumber = profile.phoneNumber.orEmpty().trim()
+        require(fullName.isNotBlank() && mobileNumber.isNotBlank() && email.isNotBlank() && barangay.isNotBlank()) {
+            "Profile is incomplete"
+        }
+        return supabase.from("volunteer_applications").insert(
             VolunteerApplicationInsert(
                 requireNotNull(currentUserId()),
                 activityId,
@@ -154,9 +161,28 @@ object SupabaseRepository {
                 gender,
                 mobileNumber,
                 email,
-                listOf(barangay, municipality).filter { it.isNotBlank() }.joinToString(", ")
+                barangay
             )
-        )
+        ) { select() }.decodeSingle<VolunteerApplicationInsertResult>().id
+    }
+
+    suspend fun uploadApplicationId(
+        applicationId: Long,
+        imageBytes: ByteArray,
+        originalName: String?
+    ) {
+        val userId = requireNotNull(currentUserId())
+        val path = "applications/$userId/${UUID.randomUUID()}.jpg"
+        val bucket = supabase.storage.from(APPLICATION_EVIDENCE_BUCKET)
+        bucket.upload(path, imageBytes)
+        try {
+            supabase.from("application_photos").insert(
+                ApplicationPhotoInsert(applicationId, path, originalName)
+            )
+        } catch (exception: Exception) {
+            runCatching { bucket.delete(path) }
+            throw exception
+        }
     }
 
     suspend fun createReport(
@@ -196,7 +222,7 @@ object SupabaseRepository {
         originalName: String? = null
     ): String {
         val userId = requireNotNull(supabase.auth.currentUserOrNull()).id
-        val path = "$userId/${UUID.randomUUID()}.jpg"
+        val path = "reports/$userId/${UUID.randomUUID()}.jpg"
         supabase.storage.from("report-evidence").upload(path, imageBytes)
         try {
             supabase.from("report_photos").insert(
@@ -258,4 +284,19 @@ object SupabaseRepository {
                 put("channel_visibility", visibility)
             }
         ).decodeSingle<ChatConversationId>().conversationId
+
+    suspend fun getNotifications(): List<NotificationRecord> =
+        supabase.postgrest.rpc("list_my_notifications", Unit).decodeList()
+
+    suspend fun markNotificationRead(id: Long) {
+        supabase.from("notifications").update(NotificationReadUpdate(true)) { filter { eq("id", id) } }
+    }
+
+    suspend fun markAllNotificationsRead() {
+        supabase.postgrest.rpc("mark_all_notifications_read", Unit)
+    }
+
+    suspend fun archiveNotification(id: Long) {
+        supabase.from("notifications").update(NotificationArchiveUpdate(true)) { filter { eq("id", id) } }
+    }
 }

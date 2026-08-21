@@ -22,7 +22,9 @@ import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ReportActivity : AppCompatActivity() {
 
@@ -138,8 +140,7 @@ class ReportActivity : AppCompatActivity() {
                         contactEmail = email
                     )
                     selectedPhotos.forEach { uri ->
-                        val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                            ?: error("Unable to read a selected photo.")
+                        val bytes = withContext(Dispatchers.IO) { readValidatedPhoto(uri) }
                         SupabaseRepository.uploadReportEvidence(
                             reportId,
                             bytes,
@@ -154,7 +155,6 @@ class ReportActivity : AppCompatActivity() {
                     descriptionInput.setText("")
                     locationInput.setText("")
                     cbAnonymous.isChecked = false
-                    finish()
                 } catch (ex: Exception) {
                     submitButton.isEnabled = true
                     Toast.makeText(this@ReportActivity, "Report error: ${ex.localizedMessage}", Toast.LENGTH_LONG).show()
@@ -171,6 +171,20 @@ class ReportActivity : AppCompatActivity() {
         val latitude = match.groupValues[1].toDoubleOrNull() ?: return null
         val longitude = match.groupValues[2].toDoubleOrNull() ?: return null
         return latitude to longitude
+    }
+
+    private fun readValidatedPhoto(uri: Uri): ByteArray {
+        val mimeType = contentResolver.getType(uri).orEmpty()
+        require(mimeType in ALLOWED_PHOTO_TYPES) {
+            "Choose a JPEG, PNG, or WebP image up to 10 MB."
+        }
+        val bytes = contentResolver.openInputStream(uri)?.use {
+            it.readNBytes(MAX_PHOTO_BYTES + 1)
+        } ?: error("Unable to read a selected photo.")
+        require(bytes.size <= MAX_PHOTO_BYTES) {
+            "Choose a JPEG, PNG, or WebP image up to 10 MB."
+        }
+        return bytes
     }
 
     private fun refreshPhotoPreviews() {
@@ -229,6 +243,8 @@ class ReportActivity : AppCompatActivity() {
         (value * resources.displayMetrics.density).toInt()
 
     companion object {
+        private const val MAX_PHOTO_BYTES = 10 * 1024 * 1024
+        private val ALLOWED_PHOTO_TYPES = setOf("image/jpeg", "image/png", "image/webp")
         private val COORDINATE_PATTERN = Regex(
             "Latitude: ([+-]?\\d+(?:\\.\\d+)?), Longitude: ([+-]?\\d+(?:\\.\\d+)?)"
         )

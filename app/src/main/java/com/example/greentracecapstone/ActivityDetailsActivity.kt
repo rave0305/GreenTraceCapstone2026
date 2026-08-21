@@ -9,16 +9,19 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.card.MaterialCardView
 import com.bumptech.glide.Glide
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.util.Date
 import java.util.Locale
 
 class ActivityDetailsActivity : AppCompatActivity() {
 
     private lateinit var joinButton: MaterialButton
+    private lateinit var approvedIndicator: MaterialCardView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +41,7 @@ class ActivityDetailsActivity : AppCompatActivity() {
         val meetupPointText = findViewById<TextView>(R.id.tvMeetupPoint)
         val meetupPointContainer = findViewById<LinearLayout>(R.id.llMeetupPoint)
         joinButton = findViewById<MaterialButton>(R.id.btnJoinRegistration)
+        approvedIndicator = findViewById(R.id.cardApplicationApproved)
 
         backButton.setOnClickListener { finish() }
 
@@ -112,14 +116,26 @@ class ActivityDetailsActivity : AppCompatActivity() {
         }
 
         joinButton.setOnClickListener {
-            joinActivity(activityId)
+            joinActivity(activityId, date)
         }
 
-        // Check initial participation state
-        updateButtonState(activityId)
+        val isPastActivity = runCatching { LocalDate.parse(date) }
+            .getOrNull()
+            ?.isBefore(LocalDate.now()) == true
+        updateButtonState(activityId, isPastActivity)
     }
 
-    private fun joinActivity(activityId: Int) {
+    private fun joinActivity(activityId: Int, activityDate: String) {
+        val isPastActivity = runCatching { LocalDate.parse(activityDate) }
+            .getOrNull()
+            ?.isBefore(LocalDate.now()) == true
+        if (isPastActivity) {
+            joinButton.isEnabled = false
+            joinButton.setText(R.string.activity_ended)
+            Toast.makeText(this, R.string.past_activity_cannot_be_joined, Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (activityId <= 0) {
             Toast.makeText(this, "Activity information is missing.", Toast.LENGTH_SHORT).show()
             return
@@ -128,7 +144,7 @@ class ActivityDetailsActivity : AppCompatActivity() {
         joinButton.isEnabled = false
         lifecycleScope.launch {
             try {
-                if (SupabaseRepository.isParticipating(activityId.toLong())) {
+                if (SupabaseRepository.getVolunteerApplicationStatus(activityId.toLong()) != null) {
                     joinButton.isEnabled = true
                     Toast.makeText(
                         this@ActivityDetailsActivity,
@@ -149,13 +165,28 @@ class ActivityDetailsActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateButtonState(activityId: Int) {
+    private fun updateButtonState(activityId: Int, isPastActivity: Boolean) {
         lifecycleScope.launch {
             try {
-                val isJoined = SupabaseRepository.isParticipating(activityId.toLong())
-                joinButton.text = if (isJoined) "Applied" else "Join Activity"
+                val status = SupabaseRepository.getVolunteerApplicationStatus(activityId.toLong())
+                if (status.equals("approved", ignoreCase = true)) {
+                    approvedIndicator.visibility = android.view.View.VISIBLE
+                    joinButton.visibility = android.view.View.GONE
+                } else if (isPastActivity) {
+                    approvedIndicator.visibility = android.view.View.GONE
+                    joinButton.visibility = android.view.View.VISIBLE
+                    joinButton.isEnabled = false
+                    joinButton.setText(R.string.activity_ended)
+                } else {
+                    approvedIndicator.visibility = android.view.View.GONE
+                    joinButton.visibility = android.view.View.VISIBLE
+                    joinButton.text = if (status != null) "Applied" else "Join Activity"
+                }
             } catch (ex: Exception) {
-                // Silent fail for button state update
+                if (isPastActivity) {
+                    joinButton.isEnabled = false
+                    joinButton.setText(R.string.activity_ended)
+                }
             }
         }
     }

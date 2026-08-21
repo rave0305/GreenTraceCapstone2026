@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/white"
+        android:background="@color/app_surface"
         android:elevation="0dp"
         android:paddingTop="4dp"
         app:itemIconSize="22dp"
@@ -200,15 +200,31 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="28dp"
-                android:text="@string/quick_actions"
-                android:textColor="@color/green_ink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_marginEnd="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/quick_actions"
+                    android:textColor="@color/green_ink"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+                <FrameLayout android:layout_width="48dp" android:layout_height="48dp">
+                    <ImageButton android:id="@+id/btnNotifications" android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Notifications"
+                        android:padding="11dp" android:src="@drawable/ic_notification_bell" android:tint="@color/green_primary" />
+                    <TextView android:id="@+id/tvNotificationBadge" android:layout_width="20dp" android:layout_height="20dp"
+                        android:layout_gravity="top|end" android:background="@drawable/bg_unread_badge" android:gravity="center"
+                        android:textColor="@color/white" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -225,7 +241,7 @@
                     android:layout_height="64dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/white"
+                    android:backgroundTint="@color/app_surface"
                     android:gravity="center_horizontal|center_vertical"
                     android:text="@string/activities"
                     android:textAllCaps="false"
@@ -236,7 +252,7 @@
                     app:iconGravity="textStart"
                     app:iconPadding="10dp"
                     app:iconSize="24dp"
-                    app:iconTint="@null"
+                    app:iconTint="@color/green_primary"
                     app:strokeColor="@color/green_outline" />
 
                 <com.google.android.material.button.MaterialButton
@@ -246,7 +262,7 @@
                     android:layout_height="64dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/white"
+                    android:backgroundTint="@color/app_surface"
                     android:gravity="center_horizontal|center_vertical"
                     android:text="@string/report"
                     android:textAllCaps="false"
@@ -269,28 +285,45 @@
                 android:layout_marginEnd="16dp"
                 android:orientation="horizontal">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnMessages"
-                    style="@style/Widget.GreenTrace.Button.Outlined"
+                <FrameLayout
                     android:layout_width="0dp"
                     android:layout_height="64dp"
                     android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:backgroundTint="@color/white"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:text="@string/messages"
-                    android:textAllCaps="false"
-                    android:textColor="@color/green_ink"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="18dp"
-                    app:icon="@drawable/ic_chat_home"
-                    app:iconGravity="textStart"
-                    app:iconPadding="10dp"
-                    app:iconSize="24dp"
-                    app:iconTint="@color/green_primary"
-                    app:strokeColor="@color/green_outline" />
+                    android:layout_weight="1">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMessages"
+                        style="@style/Widget.GreenTrace.Button.Outlined"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:backgroundTint="@color/app_surface"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="@string/messages"
+                        android:textAllCaps="false"
+                        android:textColor="@color/green_ink"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="18dp"
+                        app:icon="@drawable/ic_chat_home"
+                        app:iconGravity="textStart"
+                        app:iconPadding="10dp"
+                        app:iconSize="24dp"
+                        app:iconTint="@color/green_primary"
+                        app:strokeColor="@color/green_outline" />
+
+                    <TextView
+                        android:id="@+id/tvMessageBadge"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="top|end"
+                        android:background="@drawable/bg_unread_badge"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnArDistance"
@@ -299,7 +332,7 @@
                     android:layout_height="64dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/white"
+                    android:backgroundTint="@color/app_surface"
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="@string/home_ar_distance"
@@ -374,7 +407,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@color/white"
+                    app:cardBackgroundColor="@color/app_surface"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/green_outline"
@@ -438,7 +471,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@color/white"
+                    app:cardBackgroundColor="@color/app_surface"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/green_outline"

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "673686959365",
+    "project_id": "greentracecapstone2026",
+    "storage_bucket": "greentracecapstone2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:673686959365:android:2bc32bf1869d087f10336c",
+        "android_client_info": {
+          "package_name": "com.bpsu.greentracecapstone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBm-kJ7nD6J7X93rS5KnfKLVwT50lGZHh8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

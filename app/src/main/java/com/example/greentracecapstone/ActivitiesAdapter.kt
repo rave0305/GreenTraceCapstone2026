@@ -15,7 +15,8 @@ class ActivitiesAdapter(
     private val context: Context,
     private val activities: List<ActivityItem>,
     private val onJoinClick: (ActivityItem) -> Unit,
-    private val onDetailsClick: (ActivityItem) -> Unit
+    private val onDetailsClick: (ActivityItem) -> Unit,
+    private val showJoinButton: Boolean = true
 ) : RecyclerView.Adapter<ActivitiesAdapter.ActivityViewHolder>() {
 
     class ActivityViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -38,8 +39,14 @@ class ActivitiesAdapter(
         holder.date.text = activity.date
         holder.location.text = activity.location
 
-        // Check participation status and update button text
-        updateJoinButtonState(holder.joinButton, activity.id)
+        holder.joinButton.tag = activity.id
+        if (showJoinButton) {
+            // Avoid briefly showing the XML default ("Join") while status loads.
+            holder.joinButton.visibility = View.INVISIBLE
+            updateJoinButtonState(holder.joinButton, activity.id)
+        } else {
+            holder.joinButton.visibility = View.GONE
+        }
 
         holder.joinButton.setOnClickListener {
             onJoinClick(activity)
@@ -55,9 +62,17 @@ class ActivitiesAdapter(
     private fun updateJoinButtonState(button: MaterialButton, activityId: Int) {
         (context as? LifecycleOwner)?.lifecycleScope?.launch {
             try {
-                val isJoined = SupabaseRepository.isParticipating(activityId.toLong())
-                button.text = if (isJoined) "Applied" else "Join Activity"
+                val status = SupabaseRepository.getVolunteerApplicationStatus(activityId.toLong())
+                if (button.tag != activityId) return@launch
+                if (status.equals("approved", ignoreCase = true)) {
+                    button.visibility = View.GONE
+                } else {
+                    button.visibility = View.VISIBLE
+                    button.text = if (status != null) "Applied" else "Join Activity"
+                }
             } catch (ex: Exception) {
+                if (button.tag != activityId) return@launch
+                button.visibility = View.VISIBLE
                 button.text = "Join Activity"
             }
         }

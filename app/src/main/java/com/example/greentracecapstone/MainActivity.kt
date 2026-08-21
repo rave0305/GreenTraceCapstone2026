@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity() {
         btnActivities.setOnClickListener { openActivities() }
         btnArDistance.setOnClickListener { openArPlantingDistance() }
         btnMessages.setOnClickListener { startActivity(Intent(this, ChatActivity::class.java)) }
+        findViewById<View>(R.id.btnNotifications).setOnClickListener { startActivity(Intent(this, NotificationsActivity::class.java)) }
         findViewById<TextView>(R.id.tvSeeAllActivities).setOnClickListener { openActivities() }
 
         BottomNavHelper.setup(this, bottomNav, R.id.nav_home)
@@ -49,6 +50,25 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         loadHomeProfile()
         loadDashboardData()
+        loadNotificationBadge()
+        loadMessageBadge()
+    }
+
+    private fun loadNotificationBadge() = lifecycleScope.launch {
+        val badge = findViewById<TextView>(R.id.tvNotificationBadge)
+        runCatching { SupabaseRepository.getNotifications().count { !it.isRead } }.onSuccess { count ->
+            badge.visibility = if (count > 0) View.VISIBLE else View.GONE
+            badge.text = if (count > 99) "99+" else count.toString()
+        }
+    }
+
+    private fun loadMessageBadge() = lifecycleScope.launch {
+        val badge = findViewById<TextView>(R.id.tvMessageBadge)
+        runCatching { SupabaseRepository.getChatConversations().sumOf { it.unreadCount } }
+            .onSuccess { count ->
+                badge.visibility = if (count > 0) View.VISIBLE else View.GONE
+                badge.text = if (count > 99) "99+" else count.toString()
+            }
     }
 
     private fun loadHomeProfile() {

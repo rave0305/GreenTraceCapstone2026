@@ -6,6 +6,9 @@
     <string name="start_conversation">Start the conversation!</string>
     <string name="type_message">Type your message…</string>
     <string name="send">Send message</string>
+    <string name="message_sent">Sent</string>
+    <string name="message_read">Read</string>
+    <string name="notification_icon">Notification type</string>
     <string name="channels">Channels</string>
     <string name="direct_messages">Direct Messages</string>
     <string name="search_chats">Search channels and messages</string>
@@ -28,6 +31,8 @@
     <string name="public_channel_option">Public\nAll active users</string>
     <string name="private_channel_option">Private\nOnly invited users</string>
     <string name="create">Create</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="dark_mode_description">Use darker colors throughout the app.</string>
     <string name="app_name">GreenTrace (Volunteer App)</string>
 
     <string name="welcome_to_greentrace">GreenTrace</string>
@@ -188,6 +193,13 @@
 
     <string name="become_volunteer">Become a Volunteer</string>
     <string name="activities_intro">Join upcoming volunteer opportunities near your area.</string>
+    <string name="upcoming">Upcoming</string>
+    <string name="past">Past</string>
+    <string name="no_past_activities">No past activities are available.</string>
+    <string name="activity_ended">Activity Ended</string>
+    <string name="past_activity_cannot_be_joined">Past activities can no longer be joined.</string>
+    <string name="application_approved">Application Approved</string>
+    <string name="application_approved_details">You are confirmed for this activity.</string>
     <string name="join">Join</string>
     <string name="joined_activity">You joined: %1$s</string>
 
@@ -243,6 +255,11 @@
     <string name="change_password">Change Password</string>
     <string name="change_password_desc">Update your account password.</string>
     <string name="upload_id_image">Upload ID Image</string>
+    <string name="no_id_selected">No ID image selected</string>
+    <string name="id_selected">ID selected: %1$s</string>
+    <string name="id_required">Please upload an ID image.</string>
+    <string name="invalid_id_image">Choose a JPEG, PNG, or WebP image up to 10 MB.</string>
+    <string name="profile_incomplete_for_application">Complete your name, phone number, email, and barangay in your profile first.</string>
     <string name="verify_profile_upload_demo">ID upload (UI demo).</string>
     <string name="profile_picture">Profile picture</string>
     <string name="invalid_profile_picture">Choose a JPEG, PNG, or WebP image up to 15 MB.</string>

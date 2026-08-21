@@ -7,6 +7,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
@@ -15,6 +16,7 @@ import kotlinx.coroutines.launch
 class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
@@ -43,6 +45,7 @@ class LoginActivity : AppCompatActivity() {
                     SupabaseRepository.signIn(email, password)
                     val profile = SupabaseRepository.getCurrentProfile()
                     UserSession.saveUserSession(this@LoginActivity, profile, email)
+                    ThemeManager.setDark(this@LoginActivity, profile.darkMode)
                     startActivity(Intent(this@LoginActivity, MainActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     })

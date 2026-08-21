@@ -7,15 +7,19 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.materialswitch.MaterialSwitch
 import kotlinx.coroutines.launch
 
 class ProfileActivity : AppCompatActivity() {
+
+    private var restoringThemeSwitch = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +58,36 @@ class ProfileActivity : AppCompatActivity() {
         }
         cardChange.setOnClickListener {
             startActivity(Intent(this, ChangePasswordActivity::class.java))
+        }
+        findViewById<MaterialSwitch>(R.id.switchDarkMode).apply {
+            isChecked = ThemeManager.isDark(this@ProfileActivity)
+            setOnCheckedChangeListener { switch, checked ->
+                if (restoringThemeSwitch || checked == ThemeManager.isDark(this@ProfileActivity)) {
+                    return@setOnCheckedChangeListener
+                }
+                switch.isEnabled = false
+                lifecycleScope.launch {
+                    try {
+                        SupabaseRepository.updateThemePreference(checked)
+                        // AppCompat must recreate the visible Activity to swap resources.
+                        // Removing its window animation prevents a bright/dark transition flash.
+                        window.setWindowAnimations(0)
+                        ThemeManager.setDark(this@ProfileActivity, checked)
+                        @Suppress("DEPRECATION")
+                        overridePendingTransition(0, 0)
+                    } catch (exception: Exception) {
+                        restoringThemeSwitch = true
+                        switch.isChecked = !checked
+                        restoringThemeSwitch = false
+                        switch.isEnabled = true
+                        Toast.makeText(
+                            this@ProfileActivity,
+                            "Could not save theme preference: ${exception.localizedMessage}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
         }
 
         // bottom navigation

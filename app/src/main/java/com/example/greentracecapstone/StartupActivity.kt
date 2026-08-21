@@ -24,6 +24,8 @@ class StartupActivity : AppCompatActivity() {
             sessionRestore.await()
 
             val destination = if (SupabaseProvider.client.auth.currentUserOrNull() != null) {
+                runCatching { SupabaseRepository.getCurrentProfile() }
+                    .onSuccess { ThemeManager.setDark(this@StartupActivity, it.darkMode) }
                 MainActivity::class.java
             } else {
                 LoginActivity::class.java
